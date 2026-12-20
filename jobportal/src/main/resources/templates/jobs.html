@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <title>All Jobs</title>
+
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css"
+        rel="stylesheet">
+
+</head>
+
+<body class="bg-light">
+
+<div class="container mt-5">
+
+    <h2 class="mb-4">All Posted Jobs</h2>
+
+    <a href="/recruiter/post-job" class="btn btn-success mb-3">
+        Post New Job
+    </a>
+
+    <table class="table table-bordered table-hover">
+
+        <thead class="table-dark">
+
+        <tr>
+
+            <th>ID</th>
+            <th>Job Title</th>
+            <th>Company</th>
+            <th>Location</th>
+            <th>Salary</th>
+            <th>Experience</th>
+            <th>Job Type</th>
+            <th>Action</th>
+            <th>Delete</th>
+            <th>View Applictions</th>
+
+        </tr>
+
+        </thead>
+
+        <tbody>
+
+        <tr th:each="job : ${jobs}">
+
+            <td th:text="${job.id}"></td>
+
+            <td th:text="${job.jobTitle}"></td>
+
+            <td th:text="${job.companyName}"></td>
+
+            <td th:text="${job.location}"></td>
+
+            <td th:text="${job.salary}"></td>
+
+            <td th:text="${job.experience}"></td>
+
+            <td th:text="${job.jobType}"></td>
+
+            <td>
+             <a th:href="@{/recruiter/edit-job/{id}(id=${job.id})}"
+                  class="btn btn-warning btn-sm">
+                  Edit
+                 </a>
+            </td>
+            <td>
+                <a th:href="@{/recruiter/delete-job/{id}(id=${job.id})}"
+                           class="btn btn-danger btn-sm">
+                          Delete
+                     </a>
+            </td>
+                    <td>
+                     <a th:href="@{/recruiter/job-applications/{id}(id=${job.id})}">
+                          <button>View Applications</button>
+                            </a>
+
+                     </td>
+        </tr>
+
+        </tbody>
+
+    </table>
+
+</div>
+
+</body>
+</html>

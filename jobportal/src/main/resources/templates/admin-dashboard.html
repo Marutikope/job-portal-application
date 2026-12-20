@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en"
+      xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Admin Dashboard</title>
+
+    <link rel="stylesheet"
+          th:href="@{/css/admin-dashboard.css}">
+
+</head>
+
+<body>
+
+<div class="admin-container">
+
+    <header class="header">
+
+        <div>
+            <h1>Admin Dashboard</h1>
+
+            <p>
+                Manage your Job Portal from one place.
+            </p>
+        </div>
+
+        <div class="admin-profile">
+            <div class="avatar">A</div>
+
+            <div>
+                <strong>Admin</strong>
+                <small>Administrator</small>
+            </div>
+        </div>
+
+    </header>
+
+    <section class="welcome">
+
+        <h2>Welcome back, Admin 👋</h2>
+
+        <p>
+            Manage users, recruiters, job seekers, jobs
+            and applications.
+        </p>
+
+    </section>
+
+    <section class="feature-grid">
+
+        <a href="/admin/users"
+           class="feature-card">
+
+            <div class="feature-icon users-icon">
+                👥
+            </div>
+
+            <h3>Users</h3>
+
+            <p>
+                View all registered users.
+            </p>
+
+            <span>
+                View Users →
+            </span>
+
+        </a>
+
+        <a href="/admin/recruiters"
+           class="feature-card">
+
+            <div class="feature-icon recruiter-icon">
+                💼
+            </div>
+
+            <h3>Recruiters</h3>
+
+            <p>
+                View registered recruiters.
+            </p>
+
+            <span>
+                View Recruiters →
+            </span>
+
+        </a>
+
+        <a href="/admin/jobseekers"
+           class="feature-card">
+
+            <div class="feature-icon seeker-icon">
+                👤
+            </div>
+
+            <h3>Job Seekers</h3>
+
+            <p>
+                View job seeker accounts.
+            </p>
+
+            <span>
+                View Job Seekers →
+            </span>
+
+        </a>
+
+        <a href="/admin/jobs"
+           class="feature-card">
+
+            <div class="feature-icon jobs-icon">
+                💼
+            </div>
+
+            <h3>Jobs</h3>
+
+            <p>
+                View all posted jobs.
+            </p>
+
+            <span>
+                View Jobs →
+            </span>
+
+        </a>
+
+        <a href="/admin/applications"
+           class="feature-card">
+
+            <div class="feature-icon application-icon">
+                📄
+            </div>
+
+            <h3>Applications</h3>
+
+            <p>
+                Review all job applications.
+            </p>
+
+            <span>
+                View Applications →
+            </span>
+
+        </a>
+
+
+    </section>
+
+    <div class="bottom-navigation">
+
+        <a href="/"
+           class="home-button">
+
+            🏠 Home
+
+        </a>
+
+
+        <a href="/logout"
+           class="logout-button">
+
+            ↪ Logout
+
+        </a>
+
+    </div>
+
+
+</div>
+
+</body>
+
+</html>

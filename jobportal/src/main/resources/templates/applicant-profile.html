@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en"
+      xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Applicant Profile | JobPortal</title>
+
+    <link rel="stylesheet"
+          th:href="@{/css/applicant-profile.css}">
+
+</head>
+
+
+<body>
+
+<div class="profile-page">
+
+    <div class="profile-header">
+
+        <div class="avatar">
+
+            <span
+                th:text="${user.firstName.substring(0,1).toUpperCase()}">
+                M
+            </span>
+
+        </div>
+
+
+        <div class="header-info">
+
+            <h1>
+
+                <span th:text="${user.firstName}">
+                    Maruti
+                </span>
+
+                <span th:text="${user.lastName}">
+                    Kope
+                </span>
+
+            </h1>
+
+            <p>
+                Job Seeker Profile
+            </p>
+
+        </div>
+
+    </div>
+
+    <div class="profile-card">
+
+        <div class="card-title">
+
+            <div class="title-icon">
+                👤
+            </div>
+
+            <div>
+                <h2>Personal Information</h2>
+                <p>Applicant contact details</p>
+            </div>
+
+        </div>
+
+
+        <div class="info-grid">
+
+
+            <div class="info-box">
+
+                <span class="info-label">
+                    FIRST NAME
+                </span>
+
+                <span class="info-value"
+                      th:text="${user.firstName}">
+                    Maruti
+                </span>
+
+            </div>
+
+
+            <div class="info-box">
+
+                <span class="info-label">
+                    LAST NAME
+                </span>
+
+                <span class="info-value"
+                      th:text="${user.lastName}">
+                    Kope
+                </span>
+
+            </div>
+
+
+            <div class="info-box">
+
+                <span class="info-label">
+                    EMAIL
+                </span>
+
+                <span class="info-value"
+                      th:text="${user.email}">
+                    maruti@gmail.com
+                </span>
+
+            </div>
+
+
+            <div class="info-box">
+
+                <span class="info-label">
+                    PHONE
+                </span>
+
+                <span class="info-value"
+                      th:text="${user.phone}">
+                    706645321
+                </span>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="profile-card">
+
+        <div class="card-title">
+
+            <div class="title-icon">
+                💼
+            </div>
+
+            <div>
+                <h2>Professional Information</h2>
+                <p>Skills, education and experience</p>
+            </div>
+
+        </div>
+
+
+        <div class="professional-grid">
+
+
+            <div class="professional-box">
+
+                <span class="box-icon">
+                    💡
+                </span>
+
+                <div>
+
+                    <span class="info-label">
+                        SKILLS
+                    </span>
+
+                    <p th:text="${user.skills}">
+                        Java, Spring Boot, MySQL
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="professional-box">
+
+                <span class="box-icon">
+                    🎓
+                </span>
+
+                <div>
+
+                    <span class="info-label">
+                        EDUCATION
+                    </span>
+
+                    <p th:text="${user.education}">
+                        BCA
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="professional-box">
+
+                <span class="box-icon">
+                    🏢
+                </span>
+
+                <div>
+
+                    <span class="info-label">
+                        EXPERIENCE
+                    </span>
+
+                    <p th:text="${user.experience}">
+                        Fresher
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="profile-card">
+
+        <div class="card-title">
+
+            <div class="title-icon">
+                🔗
+            </div>
+
+            <div>
+                <h2>Online Profiles</h2>
+                <p>Applicant professional links</p>
+            </div>
+
+        </div>
+
+
+        <div class="social-links">
+
+
+            <a th:href="${user.linkedin}"
+               target="_blank"
+               class="social linkedin">
+
+                <span class="social-icon">
+                    in
+                </span>
+
+                <span>
+                    LinkedIn
+                </span>
+
+                <span class="arrow">
+                    ↗
+                </span>
+
+            </a>
+
+
+            <a th:href="${user.github}"
+               target="_blank"
+               class="social github">
+
+                <span class="social-icon">
+                    Git
+                </span>
+
+                <span>
+                    GitHub
+                </span>
+
+                <span class="arrow">
+                    ↗
+                </span>
+
+            </a>
+
+        </div>
+
+    </div>
+    <div class="profile-card resume-card">
+
+        <div class="resume-info">
+
+            <div class="resume-icon">
+                📄
+            </div>
+
+            <div>
+
+                <h2>Resume</h2>
+
+                <p>
+                    View the applicant's uploaded resume
+                </p>
+
+            </div>
+
+        </div>
+
+        <a th:href="@{/resume/{file}(file=${user.resume})}"
+           target="_blank"
+           class="resume-btn">
+
+            View Resume
+            <span>↗</span>
+
+        </a>
+
+    </div>
+
+    <div class="profile-card">
+
+        <div class="card-title">
+
+            <div class="title-icon">
+                ⚙
+            </div>
+
+            <div>
+                <h2>Account Information</h2>
+                <p>Applicant account details</p>
+            </div>
+
+        </div>
+
+
+        <div class="account-grid">
+
+
+            <div class="account-box">
+
+                <span class="info-label">
+                    ROLE
+                </span>
+
+                <span class="role-badge"
+                      th:text="${user.role}">
+                    JOB_SEEKER
+                </span>
+
+            </div>
+
+
+            <div class="account-box">
+
+                <span class="info-label">
+                    ACCOUNT STATUS
+                </span>
+
+
+                <span th:if="${user.enabled}"
+                      class="status-badge active">
+
+                    ● Active
+
+                </span>
+
+
+                <span th:unless="${user.enabled}"
+                      class="status-badge inactive">
+
+                    ● Inactive
+
+                </span>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="bottom-area">
+
+        <a href="javascript:history.back()"
+           class="back-btn">
+
+            ← Back to Applications
+
+        </a>
+
+    </div>
+
+
+</div>
+
+</body>
+
+</html>

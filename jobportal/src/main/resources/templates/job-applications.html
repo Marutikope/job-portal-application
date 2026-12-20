@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en"
+      xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Job Applications | JobPortal</title>
+
+    <link rel="stylesheet"
+          th:href="@{/css/job-applications.css}">
+
+</head>
+
+
+<body>
+
+<div class="applications-page">
+
+    <div class="page-header">
+
+        <div>
+
+            <span class="page-label">
+                RECRUITER WORKSPACE
+            </span>
+
+            <h1>
+                Applications for Job
+            </h1>
+
+            <p>
+                Review candidates and manage their applications.
+            </p>
+
+        </div>
+
+
+        <a href="/recruiter/jobs"
+           class="back-btn">
+
+            ← Back to Jobs
+
+        </a>
+
+    </div>
+
+    <div class="summary-bar">
+
+        <div class="summary-icon">
+            📄
+        </div>
+
+        <div>
+
+            <span>
+                CANDIDATE APPLICATIONS
+            </span>
+
+            <strong>
+                Review and manage applicants
+            </strong>
+
+        </div>
+
+    </div>
+
+    <div class="section-heading">
+
+        <div>
+
+            <span>
+                APPLICATIONS
+            </span>
+
+            <h2>
+                Candidate List
+            </h2>
+
+        </div>
+
+        <div class="candidate-count">
+
+            <span th:text="${#lists.size(detailsList)}">
+                0
+            </span>
+
+            Candidates
+
+        </div>
+
+    </div>
+
+    <div class="applications-list">
+
+
+        <div class="application-card"
+             th:each="details : ${detailsList}">
+
+            <div class="candidate-header">
+
+                <div class="candidate-avatar">
+
+                    <span
+                        th:text="${#strings.substring(details.user.firstName,0,1)}">
+                        M
+                    </span>
+
+                </div>
+
+
+                <div class="candidate-name">
+
+                    <h3>
+
+                        <span th:text="${details.user.firstName}">
+                            Maruti
+                        </span>
+
+                        <span th:text="${details.user.lastName}">
+                            Kope
+                        </span>
+
+                    </h3>
+
+                    <p>
+                        Job Applicant
+                    </p>
+
+                </div>
+
+                <div class="status-area">
+
+                    <span class="status-label">
+                        STATUS
+                    </span>
+
+                    <span class="status-badge"
+                          th:classappend="${details.application.status == 'Accepted'} ? ' accepted' :
+                                          (${details.application.status == 'Rejected'} ? ' rejected' : ' applied')"
+                          th:text="${details.application.status}">
+
+                        Applied
+
+                    </span>
+
+                </div>
+
+            </div>
+
+            <div class="candidate-details">
+
+
+                <div class="detail-item">
+
+                    <span class="detail-label">
+                        APPLICATION ID
+                    </span>
+
+                    <strong
+                        th:text="${details.application.id}">
+                        1
+                    </strong>
+
+                </div>
+
+
+                <div class="detail-item">
+
+                    <span class="detail-label">
+                        EMAIL
+                    </span>
+
+                    <strong
+                        th:text="${details.user.email}">
+                        maruti@gmail.com
+                    </strong>
+
+                </div>
+
+
+                <div class="detail-item">
+
+                    <span class="detail-label">
+                        PHONE
+                    </span>
+
+                    <strong
+                        th:text="${details.user.phone}">
+                        706645321
+                    </strong>
+
+                </div>
+
+
+                <div class="detail-item">
+
+                    <span class="detail-label">
+                        JOB ID
+                    </span>
+
+                    <strong
+                        th:text="${details.application.jobId}">
+                        3
+                    </strong>
+
+                </div>
+
+            </div>
+
+            <div class="card-actions">
+
+                <a th:href="@{/recruiter/applicant/{id}(id=${details.user.id})}"
+                   class="action-btn profile-btn">
+
+                    👤 View Profile
+
+                </a>
+
+                <a th:href="@{/recruiter/application/accept/{id}(id=${details.application.id})}"
+                   class="action-btn accept-btn">
+
+                    ✓ Accept
+
+                </a>
+
+
+                <a th:href="@{/recruiter/application/reject/{id}(id=${details.application.id})}"
+                   class="action-btn reject-btn">
+
+                    ✕ Reject
+
+                </a>
+
+            </div>
+
+
+        </div>
+
+
+    </div>
+
+    <div class="empty-state"
+         th:if="${#lists.isEmpty(detailsList)}">
+
+        <div class="empty-icon">
+            📄
+        </div>
+
+        <h2>
+            No Applications Yet
+        </h2>
+
+        <p>
+            Candidates who apply for this job will appear here.
+        </p>
+
+        <a href="/recruiter/jobs"
+           class="back-btn">
+
+            ← Back to Jobs
+
+        </a>
+
+    </div>
+
+
+</div>
+
+</body>
+
+</html>

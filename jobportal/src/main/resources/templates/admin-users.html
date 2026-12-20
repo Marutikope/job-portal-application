@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en"
+      xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>All Users | Admin</title>
+
+    <link rel="stylesheet"
+          th:href="@{/css/admin-users.css}">
+
+</head>
+
+
+<body>
+
+
+<div class="page-container">
+    <div class="page-header">
+
+        <div>
+
+            <h1>All Users</h1>
+
+            <p>
+                Manage all registered users in the job portal.
+            </p>
+
+        </div>
+
+
+        <a href="/admin"
+           class="dashboard-button">
+
+            ← Admin Dashboard
+
+        </a>
+
+    </div>
+
+    <div class="user-summary">
+
+        <div class="summary-icon">
+            👥
+        </div>
+
+        <div>
+
+            <span>Registered Users</span>
+
+            <h2 th:text="${#lists.size(users)}">
+                0
+            </h2>
+
+        </div>
+
+    </div>
+
+    <div class="users-card">
+
+
+        <div class="card-header">
+
+            <div>
+
+                <h2>User Management</h2>
+
+                <p>
+                    View registered users and manage their accounts.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="table-container">
+
+            <table>
+
+
+                <thead>
+
+                <tr>
+
+                    <th>ID</th>
+
+                    <th>USER</th>
+
+                    <th>EMAIL</th>
+
+                    <th>ROLE</th>
+
+                    <th>ACTION</th>
+
+                </tr>
+
+                </thead>
+
+
+                <tbody>
+
+
+                <tr th:each="user : ${users}">
+
+                    <td>
+
+                        <span class="user-id"
+                              th:text="${user.id}">
+
+                            1
+
+                        </span>
+
+                    </td>
+
+                    <td>
+
+                        <div class="user-details">
+
+
+                            <div class="user-avatar"
+                                 th:text="${#strings.substring(user.firstName,0,1)}">
+
+                                A
+
+                            </div>
+
+
+                            <div>
+
+                                <strong
+                                    th:text="${user.firstName + ' ' + user.lastName}">
+
+                                    User Name
+
+                                </strong>
+
+                                <small>
+                                    Registered User
+                                </small>
+
+                            </div>
+
+
+                        </div>
+
+                    </td>
+
+                    <td>
+
+                        <span class="user-email"
+                              th:text="${user.email}">
+
+                            user@gmail.com
+
+                        </span>
+
+                    </td>
+
+                    <td>
+
+                        <span class="role-badge"
+                              th:text="${user.role}">
+
+                            JOB_SEEKER
+
+                        </span>
+
+                    </td>
+
+                    <td>
+
+                        <a th:href="@{/admin/user/delete/{id}(id=${user.id})}"
+                           class="delete-button"
+                           onclick="return confirm('Are you sure you want to delete this user?');">
+
+                            Delete
+
+                        </a>
+
+                    </td>
+
+
+                </tr>
+
+
+                </tbody>
+
+
+            </table>
+
+        </div>
+
+        <div class="card-footer">
+
+            <span>
+                User accounts
+            </span>
+
+
+            <a href="/admin">
+
+                ← Back to Dashboard
+
+            </a>
+
+        </div>
+
+
+    </div>
+
+
+</div>
+
+
+</body>
+
+</html>

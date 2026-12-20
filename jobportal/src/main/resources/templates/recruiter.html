@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Recruiter Dashboard | JobPortal</title>
+
+    <link rel="stylesheet"
+          th:href="@{/css/recruiter.css}">
+</head>
+
+<body>
+
+<div class="dashboard-wrapper">
+
+    <aside class="sidebar">
+
+        <div class="brand">
+
+            <div class="brand-icon">
+                💼
+            </div>
+
+            <span>
+                Job<span>Portal</span>
+            </span>
+
+        </div>
+
+
+        <nav class="sidebar-nav">
+
+            <a href="/recruiter"
+               class="nav-item active">
+
+                <span class="nav-icon">▣</span>
+
+                <span>
+                    Dashboard
+                </span>
+
+            </a>
+
+            <a href="/recruiter/post-job"
+               class="nav-item">
+
+                <span class="nav-icon">＋</span>
+
+                <span>
+                    Post Job
+                </span>
+
+            </a>
+
+            <a href="/recruiter/jobs"
+               class="nav-item">
+
+                <span class="nav-icon">💼</span>
+
+                <span>
+                    View All Jobs
+                </span>
+
+            </a>
+
+        <div class="sidebar-bottom">
+
+            <a href="/"
+               class="nav-item">
+
+                <span class="nav-icon">
+                    🏠
+                </span>
+
+                <span>
+                    Home
+                </span>
+
+            </a>
+
+            <a href="/logout"
+               class="nav-item logout">
+
+                <span class="nav-icon">
+                    ↪
+                </span>
+
+                <span>
+                    Logout
+                </span>
+
+            </a>
+
+        </div>
+
+    </aside>
+
+    <main class="main-content">
+
+        <header class="top-header">
+
+            <div>
+
+                <p class="top-label">
+                    RECRUITER WORKSPACE
+                </p>
+
+                <h1>
+                 Recruiter 👋
+                </h1>
+
+            </div>
+
+
+            <div class="user-profile">
+
+                <div class="user-avatar">
+                    R
+                </div>
+
+                <div class="user-info">
+
+                    <strong>
+                        Recruiter
+                    </strong>
+
+                    <small>
+                        Recruiter Account
+                    </small>
+
+                </div>
+
+            </div>
+
+        </header>
+
+        <section class="welcome-banner">
+
+            <div class="welcome-content">
+
+                <span class="banner-label">
+                    HIRING WORKSPACE
+                </span>
+
+                <h2>
+                    Welcome back!
+                </h2>
+
+                <p>
+                    Manage your job postings and connect
+                    with talented job seekers.
+                </p>
+
+
+                <a href="/recruiter/post-job"
+                   class="post-btn">
+
+                    <span>＋</span>
+
+                    Post New Job
+
+                </a>
+
+            </div>
+
+
+            <div class="welcome-visual">
+
+                👥
+
+            </div>
+
+        </section>
+
+        <section class="quick-section">
+
+            <div class="section-heading">
+
+                <span>
+                    GET STARTED
+                </span>
+
+                <h2>
+                    Quick Actions
+                </h2>
+
+            </div>
+
+
+            <div class="action-grid">
+
+                <a href="/recruiter/post-job"
+                   class="action-card post-card">
+
+                    <div class="action-icon">
+                        ＋
+                    </div>
+
+                    <div class="action-content">
+
+                        <h3>
+                            Post New Job
+                        </h3>
+
+                        <p>
+                            Create a new job opportunity
+                            and reach potential candidates.
+                        </p>
+
+                    </div>
+
+                    <span class="arrow">
+                        →
+                    </span>
+
+                </a>
+
+                <a href="/recruiter/jobs"
+                   class="action-card">
+
+                    <div class="action-icon">
+                        💼
+                    </div>
+
+                    <div class="action-content">
+
+                        <h3>
+                            View All Jobs
+                        </h3>
+
+                        <p>
+                            View and manage the jobs
+                            you have posted.
+                        </p>
+
+                    </div>
+
+                    <span class="arrow">
+                        →
+                    </span>
+
+                </a>
+
+
+            </div>
+
+        </section>
+
+        <section class="info-section">
+
+            <div class="info-card">
+
+                <div class="info-icon">
+                    💡
+                </div>
+
+                <div>
+
+                    <h3>
+                        Build your team
+                    </h3>
+
+                    <p>
+                        Post your job openings and find
+                        candidates who match your requirements.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+    </main>
+
+</div>
+
+<div class="mobile-nav">
+
+
+    <a href="/recruiter"
+       class="mobile-item active">
+
+        <span>▣</span>
+
+        Dashboard
+
+    </a>
+
+
+    <a href="/recruiter/post-job"
+       class="mobile-item">
+
+        <span>＋</span>
+
+        Post Job
+
+    </a>
+
+
+    <a href="/recruiter/jobs"
+       class="mobile-item">
+
+        <span>💼</span>
+
+        Jobs
+
+    </a>
+
+
+    <a href="/"
+       class="mobile-item">
+
+        <span>🏠</span>
+
+        Home
+
+    </a>
+
+
+    <a href="/logout"
+       class="mobile-item logout">
+
+        <span>↪</span>
+
+        Logout
+
+    </a>
+
+</div>
+
+
+</body>
+
+</html>

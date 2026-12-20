@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Job Seeker Dashboard</title>
+</head>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" th:href="@{/css/jobseeker.css}">
+    <link rel="stylesheet"
+     href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+<body>
+<nav class="navbar">
+
+    <div class="logo">
+        <i class="fa-solid fa-briefcase"></i>
+        <span>JobPortal</span>
+    </div>
+
+    <ul class="nav-menu">
+
+        <li>
+            <a th:href="@{/}">
+                Home
+            </a>
+        </li>
+
+        <li>
+            <a th:href="@{/jobseeker/jobs}">
+                Explore Jobs
+            </a>
+        </li>
+
+        <li>
+            <a th:href="@{/jobseeker/applied-jobs}">
+                Applied Jobs
+            </a>
+        </li>
+
+    </ul>
+
+    <form class="search-box"
+          th:action="@{/jobseeker/search}"
+          method="get">
+
+        <input type="text"
+               name="keyword"
+               placeholder="Search jobs..."
+               th:value="${keyword}">
+
+        <button type="submit">
+            <i class="fa-solid fa-magnifying-glass"></i>
+        </button>
+
+    </form>
+
+    <a href="/logout" class="logout-btn">
+        Logout
+    </a>
+
+</nav>
+<section class="welcome-section">
+
+    <h1>Welcome Back 👋</h1>
+
+    <p>
+        Find your next opportunity from thousands of jobs posted by top companies.
+    </p>
+
+</section>
+
+<section class="dashboard-cards">
+
+    <a href="/jobseeker/jobs" class="dashboard-card">
+
+        <div class="icon blue">
+            💼
+        </div>
+
+        <h3>Explore Jobs</h3>
+
+        <p>Browse all available jobs</p>
+
+    </a>
+
+    <a href="/jobseeker/applied-jobs" class="dashboard-card">
+
+        <div class="icon green">
+            📄
+        </div>
+
+        <h3>Applied Jobs</h3>
+
+        <p>Track your applications</p>
+
+    </a>
+
+    <a th:href="@{/jobseeker/profile/edit}" class="dashboard-card">
+
+        <div class="icon orange">
+            👤
+        </div>
+
+        <h3>My Profile</h3>
+
+        <p>Update your profile</p>
+
+    </a>
+
+</section>
+
+<footer class="footer">
+
+    <div class="footer-container">
+
+        <div class="footer-section">
+            <h3>JobPortal</h3>
+            <p>
+                Connecting talented professionals with top companies.
+                Find your dream job or hire the best talent.
+            </p>
+        </div>
+
+        <div class="footer-section">
+            <h3>Quick Links</h3>
+
+            <a href="/jobseeker/jobs">Explore Jobs</a>
+            <a href="/about">About</a>
+            <a href="/contact">Contact</a>
+
+        </div>
+
+        <div class="footer-section">
+
+            <h3>Contact</h3>
+
+            <p>📍 Pune, Maharashtra</p>
+
+            <p>📧 Mk@jobportal.com</p>
+
+            <p>📞 +91 9876543210</p>
+
+        </div>
+
+    </div>
+
+    <hr>
+
+    <div class="footer-bottom">
+
+        © 2026 JobPortal. All Rights Reserved.
+
+    </div>
+
+</footer>
+</body>
+</html>

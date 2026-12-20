@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Job Applications</title>
+
+    <link rel="stylesheet"
+          th:href="@{/css/admin-application.css}">
+
+</head>
+
+
+<body>
+
+<div class="page-container">
+
+
+    <!-- Header -->
+
+    <div class="page-header">
+
+        <div>
+
+            <h1>Job Applications</h1>
+
+            <p>
+                Manage all applications submitted by job seekers.
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <!-- Applications Card -->
+
+    <div class="applications-card">
+
+
+        <div class="card-header">
+
+            <h2>Application Management</h2>
+
+            <p>
+                Review application records and manage them.
+            </p>
+
+        </div>
+
+
+        <!-- Table -->
+
+        <div class="table-container">
+
+            <table>
+
+                <thead>
+
+                <tr>
+
+                    <th>Application ID</th>
+
+                    <th>User ID</th>
+
+                    <th>Job ID</th>
+
+                    <th>Status</th>
+
+                    <th>Action</th>
+
+                </tr>
+
+                </thead>
+
+
+                <tbody>
+
+                <tr th:each="app : ${applications}">
+
+
+                    <!-- Application ID -->
+
+                    <td>
+
+                        <span class="application-id"
+                              th:text="${app.id}">
+
+                            1
+
+                        </span>
+
+                    </td>
+
+
+                    <!-- User ID -->
+
+                    <td th:text="${app.userId}">
+
+                        5
+
+                    </td>
+
+
+                    <!-- Job ID -->
+
+                    <td th:text="${app.jobId}">
+
+                        10
+
+                    </td>
+
+
+                    <!-- Status -->
+
+                    <td>
+
+                        <span class="status"
+                              th:text="${app.status}">
+
+                            PENDING
+
+                        </span>
+
+                    </td>
+
+
+                    <!-- Delete -->
+
+                    <td>
+
+                        <a th:href="@{/admin/application/delete/{id}(id=${app.id})}"
+                           class="delete-button"
+                           onclick="return confirm('Are you sure you want to delete this application?')">
+
+                            Delete
+
+                        </a>
+
+                    </td>
+
+
+                </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+
+    </div>
+
+
+    <!-- Bottom Navigation -->
+
+    <div class="bottom-buttons">
+
+
+        <a href="/admin"
+           class="dashboard-button">
+
+            ← Admin Dashboard
+
+        </a>
+
+
+        <a href="/"
+           class="home-button">
+
+            Home
+
+        </a>
+
+
+        <a href="/logout"
+           class="logout-button">
+
+            Logout
+
+        </a>
+
+
+    </div>
+
+
+</div>
+
+</body>
+
+</html>
